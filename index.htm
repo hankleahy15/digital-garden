@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Draggable Card Table</title>
+
+<style>
+  body {
+    margin: 0;
+    overflow: hidden;
+    font-family: sans-serif;
+    background:hsl(39, 61%, 58%);
+  }
+
+  /* Viewport (window you look through) */
+  .viewport {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    cursor: grab;
+    position: relative;
+  }
+
+  /* Large draggable area */
+  .canvas {
+    width: 2000px;
+    height: 2000px;
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+
+  /* Card styling */
+  .card {
+    width: 180px;
+    padding: 12px;
+    background: white;
+    border-radius: 10px;
+    position: absolute;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    transform: rotate(var(--rot));
+  }
+
+  .card h3 {
+    margin: 0 0 6px;
+    font-size: 16px;
+  }
+
+  .heading{
+    width: fit-content;
+    height: fit-content;
+  }
+  .tags {
+    margin-top: 8px;
+    font-size: 12px;
+    color: #555;
+  }
+
+.title{
+  font-family: Arial, Helvetica, sans-serif;
+  width: fit-content;
+  text-align: left;
+  font-size: 50pt;
+  background-color: #000000;
+  color: hsl(39, 61%, 58%);
+  padding: 5px;
+  margin: 0; 
+}
+
+button{
+  font-family: Arial, Helvetica, sans-serif;
+  width: fit-content;
+  text-align: left;
+  font-size: 25pt;
+  background-color: #000000;
+  color: hsl(39, 61%, 58%);
+  padding: 5px;
+  margin: 0;
+}
+
+.buttons{
+    display: flex;
+    justify-content: right;
+    justify-content: top;
+    height: fit-content;
+}
+
+.heading {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 1000;
+}
+
+.buttons {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+}
+
+</style>
+</head>
+
+<body>
+
+   <div id="viewport" class="viewport">
+  <div id="canvas" class="canvas"></div>
+</div>
+
+<div class="heading">
+        <h1 class="title">welcome to my <br> digital garden</h1>
+        <h2>abstract view</h2>
+    </div>
+<div class="buttons">
+    <button onclick="location.href='index.html'" id="abstractView">grid</button>
+</div>
+
+<script>
+const posts = [
+{
+    id: 1,
+    title: "Insight 1",
+    body: "Image size is very important to the rest of the web page’s layout",
+    tags: ["Images", "internet Design"]
+},
+{
+    id: 2,
+    title: "Insight 2",
+    body: "There are multiple ways to arrange a grid in css",
+    tags: ["Grids"]
+},
+{
+    id: 3,
+    title: "Insight 3",
+    body: "It is a smart choice to use a predetermined color pallete to make the page cohesive.",
+    tags: ["Internet Design"]
+},
+{
+    id: 4,
+    title: "Insight 4",
+    body: "Imagery doesnt need to be limited to still photographs. GIFs and other formats work as well.",
+    tags: ["Images", "Internet Design"]
+},
+{
+    id: 5,
+    title: "Insight 5",
+    body: "The aspects of a grid can be dynamic and can be made complex with hover commands.",
+    tags: ["Grids"]
+},
+{
+    id: 6,
+    title: "Insight 6",
+    body: "Images can be rendered as 3d objects with Javascript",
+    tags: ["Images", "Java Script"]
+},
+{
+    id: 7,
+    title: "Insight 7",
+    body: "Java Script allows for specific animation/interaction to certain aspects of your site",
+    tags: ["Internet Design", "Java Script"]
+},
+{
+    id: 8, 
+    title: "Insight 8",
+    body: "You can probably use grids to organize images in a way that creates interesting features with Javascript",
+    tags: ["Drids", "Internet Design", "Images", "Java Script"]
+},
+{
+    id: 9,
+    title: "Insight 9",
+    body: "Grids can be placed in specific areas of your site",
+    tags: ["Grids", "Internet Design"]
+},
+{
+    id: 10,
+    title: "Insight 10",
+    body: "Even a simple Java Script code can elevate your site",
+    tags: ["Java Script", "Internet Design"]
+},
+{
+    id: 11,
+    title: "Insight 11",
+    body: "Java Script builds off of css, making images/text more interactive",
+    tags: ["Images", "Internet Design", "Java Script"]
+},
+{
+    id: 12,
+    title: "Insight 12",
+    body: "Javascript can be used to change the appearance of your site without opening a new page",
+    tags: ["Internet Design", "Java Script"]
+},
+{
+    id: 13,
+    title: "Insight 13",
+    body: "Using Java Script to create a grid layout allows for better scalability and adaptability for the page.",
+    tags: ["grids", "Internet Design", "coding"]
+},
+{
+    id: 14,
+    title: "Insight 14",
+    body: "Using Java Script to create a grid layout allows for better scalability and adaptability for the page.",
+    tags: ["grids", "Internet Design", "coding"]
+},
+{
+    id: 15,
+    title: "Insight 15",
+    body: "You can add text and assets to your doccument in JS and not in HTML",
+    tags: ["Images", "internet Design"]
+},
+{
+    id: 16,
+    title: "Insight 16",
+    body: "You can add text and assets to your doccument in JS and not in HTML",
+    tags: ["Images", "internet Design"]
+},
+{
+    id: 17,
+    title: "Insight 17",
+    body: "Sometimes, it is easier to use fewer files (css, etc.) when adding styles in order to stay organized.",
+    tags: ["Internet Design"]
+},
+{
+    id: 18,
+    title: "Insight 18",
+    body: "You can use multiple Java Script files, just like htm files.",
+    tags: ["Java Script"]
+},
+{
+    id: 19,
+    title: "Insight 19",
+    body: "Java Script can be used to organize your assets on your page.",
+    tags: ["Images", "Internet Design", "Java Script", "grids"]
+},
+{
+    id: 20,
+    title: "Insight 20",
+    body: "Java Script is not only for interactive aspecs of your site.",
+    tags: ["design", "coding"]
+},];
+
+const canvas = document.getElementById("canvas");
+
+// ===== CREATE CARDS =====
+const centerOffset = 600;
+
+posts.forEach(post => {
+  const card = document.createElement("div");
+  card.className = "card";
+
+  const x = Math.random() * 800 + centerOffset;
+  const y = Math.random() * 800 + centerOffset;
+  const rot = (Math.random() * 20 - 10) + "deg";
+
+  card.style.left = x + "px";
+  card.style.top = y + "px";
+  card.style.setProperty("--rot", rot);
+
+  card.innerHTML = `
+    <h3>${post.title}</h3>
+    <p>${post.body}</p>
+    <div>${post.tags.join(", ")}</div>
+  `;
+
+  makeCardDraggable(card);
+  canvas.appendChild(card);
+});
+
+// ===== CARD DRAGGING =====
+function makeCardDraggable(card) {
+  let isDragging = false;
+  let offsetX, offsetY;
+
+  card.addEventListener("mousedown", (e) => {
+    e.stopPropagation(); // IMPORTANT: stops canvas drag
+    isDragging = true;
+
+    offsetX = e.clientX - card.offsetLeft;
+    offsetY = e.clientY - card.offsetTop;
+
+    card.style.zIndex = 999; // bring to front
+  });
+
+  window.addEventListener("mousemove", (e) => {
+    if (!isDragging) return;
+
+    card.style.left = (e.clientX - offsetX) + "px";
+    card.style.top = (e.clientY - offsetY) + "px";
+  });
+
+  window.addEventListener("mouseup", () => {
+    isDragging = false;
+    card.style.zIndex = "";
+  });
+}
+
+// ===== CANVAS DRAGGING =====
+const viewport = document.getElementById("viewport");
+
+let isPanning = false;
+let startX, startY;
+let offsetX = -600;
+let offsetY = -600;
+
+canvas.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
+
+viewport.addEventListener("mousedown", e => {
+  isPanning = true;
+  viewport.style.cursor = "grabbing";
+
+  startX = e.clientX - offsetX;
+  startY = e.clientY - offsetY;
+});
+
+window.addEventListener("mouseup", () => {
+  isPanning = false;
+  viewport.style.cursor = "grab";
+});
+
+window.addEventListener("mousemove", e => {
+  if (!isPanning) return;
+
+  offsetX = e.clientX - startX;
+  offsetY = e.clientY - startY;
+
+  canvas.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
+});
+</script>
+
+</body>
+</html>

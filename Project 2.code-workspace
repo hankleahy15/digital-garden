@@ -1,0 +1,43 @@
+{
+	"folders": [
+		{
+			"name": "Project 2",
+			"path": "../Project 2"
+		},
+		{
+			"name": "In Class Activity",
+			"path": "../In Class Activity"
+		},
+		{
+			"name": "2:23:2026",
+			"path": "../In Class Activity/2:23:2026"
+		},
+		{
+			"name": "3:09:2026",
+			"path": "../Homework/3:09:2026"
+		},
+		{
+			"name": "3:10:2026",
+			"path": "../In Class Activity/3:10:2026"
+		},
+		{
+			"name": "3:11:2026",
+			"path": "../Homework/3:11:2026"
+		},
+		{
+			"path": "../In Class Activity/group-activity 3:11:2026"
+		},
+		{
+			"path": "../Homework"
+		},
+		{
+			"path": "../In Class Activity/3:18:2026"
+		},
+		{
+			"path": "."
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "Digital Garden Project"
+	}
+}

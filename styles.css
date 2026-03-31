@@ -1,0 +1,172 @@
+  body{
+  font-family: Arial, sans-serif;
+  /* background-image: url("Images/Circle.png"); */
+  background:hsl(39, 61%, 58%);
+}
+
+
+.background{
+  background-image: url(Images/HalfCircle.png);
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+
+  /* container */
+#garden{
+  display: grid;
+  grid-template-columns: repeat(5, 1fr); /* 5 columns */
+  grid-template-rows: repeat(4, 1fr);    /* 4 rows */
+  gap: 10px;
+  max-width: 500px;
+  margin: auto;
+  align-items: center;
+  justify-items: center;
+  
+}
+
+.bgimage{
+  display: flex;
+  width: fit-content;
+}
+
+
+
+
+/* card */
+.card{
+  background:solid hsl(39, 61%, 58%);
+  width: 12vw;
+  height: 5vw;
+  padding:20px;
+  border-radius:12px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.08);
+  transition:transform 0.2s, box-shadow 0.2s;
+  position: relative;
+  /* z-index: 1000px; */
+}
+
+
+
+/* hover effect */
+.card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 12px 28px rgba(0,0,0,0.12);
+  cursor: pointer;
+}
+
+/* title */
+.card h3{
+  margin:0 0 10px 0;
+  font-size:18px;
+  color: hsl(39, 61%, 58%);
+}
+
+/* tags */
+.card p{
+    color: 'black';
+    font-size: 16px;
+}
+
+.card span{
+color:#666;
+  font-size:12px;
+}
+
+.tag{
+  display:inline-block;
+  background:#eef2ff;
+  color:#4f46e5;
+  padding:4px 8px;
+  margin:2px;
+  border-radius:6px;
+  font-size:8px;
+}
+
+.card img{
+  width: 200px;
+}
+
+/* ======================= */
+
+.popup{
+  position: fixed;
+  top: 0%;
+  left: 0%;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.popup-content{
+  background: #663b28;
+  padding: 2vw;
+  border-radius: 12px;
+  width: 400px;
+  max-width: 80%;
+}
+
+.hidden{
+  display: none;
+}
+
+#closePopup{
+  float: right;
+  cursor: pointer;
+
+}
+
+#gridView{
+  float: right;
+  cursor: pointer;
+}
+
+#abstractView{
+  float: right;
+  cursor: pointer;
+}
+
+
+
+/* .Circle{
+  width: 100vw;
+  align-items: center;
+  position: relative;
+} */
+
+.title{
+  font-family: Arial, Helvetica, sans-serif;
+  width: fit-content;
+  text-align: left;
+  font-size: 50pt;
+  background-color: #000000;
+  color: hsl(39, 61%, 58%);
+  padding: 5px;
+  margin: 0;
+}
+
+button {
+  font-family: Arial, Helvetica, sans-serif;
+  width: fit-content;
+  text-align: left;
+  font-size: 25pt;
+  background-color: #000000;
+  color: hsl(39, 61%, 58%);
+  padding: 5px;
+  margin: 0;
+}
+
+.buttons {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+}
+
+.heading{
+  width: fit-content;
+}
+
+
